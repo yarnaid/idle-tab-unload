@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Idle Tab Unload",
+  "version": "1.0.0",
+  "description": "Unloads background tabs that were not used for 5 minutes. Skips active, pinned and audible tabs. Never reads tab addresses.",
+  "homepage_url": "https://github.com/yarnaid/idle-tab-unload",
+  "permissions": [
+    "alarms"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "idle-tab-unload@yarnaid",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
