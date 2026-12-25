@@ -1,7 +1,5 @@
 "use strict";
 
-// Background tabs that were not visited for this long get unloaded (discarded).
-const IDLE_MINUTES = 5;
 // How often the tab list is checked.
 const CHECK_PERIOD_MINUTES = 1;
 const ALARM_NAME = "idle-tab-sweep";
@@ -13,9 +11,17 @@ function isSharing(tab) {
 }
 
 async function sweep() {
-  const cutoff = Date.now() - IDLE_MINUTES * 60 * 1000;
+  const settings = await loadSettings();
+  const cutoff = Date.now() - settings.idleMinutes * 60 * 1000;
+  const query = { active: false, discarded: false };
+  if (settings.keepPinned) {
+    query.pinned = false;
+  }
+  if (settings.keepAudible) {
+    query.audible = false;
+  }
   // Without the "tabs" permission this returns tab state only: no URLs, no titles.
-  const tabs = await browser.tabs.query({ active: false, pinned: false, audible: false, discarded: false });
+  const tabs = await browser.tabs.query(query);
   const stale = tabs
     .filter((tab) => tab.lastAccessed < cutoff && tab.autoDiscardable !== false && !isSharing(tab))
     .map((tab) => tab.id);

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Idle Tab Unload</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <form id="settings">
+      <label class="row">
+        Unload tabs that were not used for
+        <input type="number" id="idleMinutes" min="1" max="1440" step="1" required />
+        minutes
+      </label>
+      <label class="row"><input type="checkbox" id="keepPinned" /> Keep pinned tabs loaded</label>
+      <label class="row"><input type="checkbox" id="keepAudible" /> Keep tabs that play audio loaded</label>
+      <p id="status" role="status"></p>
+    </form>
+    <script src="defaults.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
